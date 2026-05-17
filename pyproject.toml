@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edstem-mcp"
+version = "0.1.0"
+description = "Model Context Protocol server for Ed Discussion (edstem.org) — discussions, lessons, and course knowledge."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Elie BRUNO", email = "contact@eliebruno.com" }]
+keywords = ["mcp", "edstem", "ed-discussion", "claude", "anthropic", "llm-tools"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+  "mcp>=1.12.0",
+  "httpx>=0.28.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "defusedxml>=0.7.1",
+]
+
+[project.scripts]
+edstem-mcp = "edstem_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/eliemada/edstem-mcp"
+Issues = "https://github.com/eliemada/edstem-mcp/issues"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "respx>=0.22.0",
+  "ruff>=0.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edstem_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF", "ASYNC", "S", "PL"]
+ignore = [
+  "PLR0913",  # too many arguments
+  "PLR2004",  # magic value comparison (HTTP status codes)
+  "PLR0911",  # too many returns (renderers naturally branch)
+  "PLR0912",  # too many branches (markdown parser)
+  "PLR0915",  # too many statements (markdown parser)
+  "PLW0603",  # global statement (server-singleton pattern)
+  "S101",     # assert
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "PLR2004"]
