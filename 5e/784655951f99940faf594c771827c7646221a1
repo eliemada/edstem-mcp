@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_fb3c94b2cdaf05::t_6827a9be0b0d19 22-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "5e784655951f99940faf594c771827c7646221a1",
+  "prompts": {},
+  "sessions": {
+    "s_fb3c94b2cdaf05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7bc8262-787f-4b27-a7ad-a3e286cec6ad",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Elie BRUNO <contact@eliebruno.com>"
+    }
+  }
+}
