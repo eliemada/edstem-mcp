@@ -60,6 +60,7 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF", "ASYNC", "S", "PL"]
 ignore = [
   "PLR0913",  # too many arguments
+  "PLR0917",  # too many positional arguments (MCP tool signatures)
   "PLR2004",  # magic value comparison (HTTP status codes)
   "PLR0911",  # too many returns (renderers naturally branch)
   "PLR0912",  # too many branches (markdown parser)

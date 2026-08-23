@@ -8,6 +8,7 @@ import respx
 
 from edstem_mcp.client import EdClient
 from edstem_mcp.errors import (
+    EdApiError,
     EdAuthError,
     EdBadRequestError,
     EdNotFoundError,
@@ -78,6 +79,18 @@ async def test_bad_request(client):
     )
     with pytest.raises(EdBadRequestError):
         await client.post_thread(1, {"type": "post"})
+
+
+@respx.mock
+async def test_redirect_raises_actionable_error(client):
+    respx.get(f"{BASE}/api/user").mock(
+        return_value=httpx.Response(302, headers={"Location": "https://edstem.org/"})
+    )
+    with pytest.raises(EdApiError) as exc_info:
+        await client.get_user()
+    msg = str(exc_info.value)
+    assert "https://edstem.org/" in msg
+    assert "ED_BASE_URL" in msg
 
 
 @respx.mock

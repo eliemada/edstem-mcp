@@ -10,6 +10,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Region = Literal["us", "eu", "au"]
 
+# Ed consolidated its US and AU instances onto https://edstem.org —
+# au.edstem.org now 302-redirects there (dropping the /api path), and Ed's
+# settings dashboard lists https://edstem.org as the API base. Only the EU
+# instance still lives on its own host.
+_REGION_BASE_URLS: dict[Region, str] = {
+    "us": "https://edstem.org",
+    "eu": "https://eu.edstem.org",
+    "au": "https://edstem.org",
+}
+
 
 class Settings(BaseSettings):
     """Server settings sourced from the environment.
@@ -50,4 +60,4 @@ class Settings(BaseSettings):
     def resolved_base_url(self) -> str:
         if self.base_url:
             return self.base_url.rstrip("/")
-        return f"https://{self.region}.edstem.org"
+        return _REGION_BASE_URLS[self.region]

@@ -144,6 +144,18 @@ class EdClient:
         status = response.status_code
         body_preview = _redact(response.text[:500] if response.text else "", self._token)
 
+        # Redirects are not followed: cross-origin hops drop the Authorization
+        # header (and Ed's redirects drop the /api path), so surface the move.
+        if 300 <= status < 400:
+            location = response.headers.get("Location", "<no Location header>")
+            raise EdApiError(
+                status,
+                body_preview,
+                f"Ed redirected ({status}) to {location} — the API host for your "
+                "region has likely moved. Set ED_BASE_URL to the new host "
+                "(e.g. https://edstem.org) or update ED_REGION.",
+            )
+
         if status >= 400:
             if status == 401:
                 raise EdAuthError(
