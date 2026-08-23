@@ -125,7 +125,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) w
 | Variable | Default | Description |
 |---|---|---|
 | `ED_API_TOKEN` | — | **Required.** Ed API token. |
-| `ED_REGION` | `us` | `us`, `eu`, or `au`. |
+| `ED_REGION` | `us` | `us`, `eu`, or `au`. `us`/`au` resolve to `https://edstem.org`; `eu` to `https://eu.edstem.org`. |
 | `ED_BASE_URL` | — | Override the full base URL (takes precedence over `ED_REGION`). |
 | `ED_TIMEOUT` | `30` | HTTP timeout in seconds. |
 | `ED_MAX_RETRIES` | `3` | Retries on 429/5xx (jittered exponential backoff). |
