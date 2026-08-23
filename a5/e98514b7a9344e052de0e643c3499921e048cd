@@ -1,0 +1,30 @@
+tests/test_client.py
+  s_fb3c94b2cdaf05::t_da2f164ba1167c 85-95
+  s_fb3c94b2cdaf05::t_436d0284591b73 11
+  s_fb3c94b2cdaf05::t_33978cd441daea 84
+tests/test_config.py
+  s_fb3c94b2cdaf05::t_4a3301091138f1 1-32
+src/edstem_mcp/client.py
+  s_fb3c94b2cdaf05::t_ec3d4def16e780 147-158
+README.md
+  s_fb3c94b2cdaf05::t_adc7570c1a6767 128
+src/edstem_mcp/config.py
+  s_fb3c94b2cdaf05::t_59a1f033a0b121 63
+  s_fb3c94b2cdaf05::t_2669f663cac2f6 13-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "a5e98514b7a9344e052de0e643c3499921e048cd",
+  "prompts": {},
+  "sessions": {
+    "s_fb3c94b2cdaf05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7bc8262-787f-4b27-a7ad-a3e286cec6ad",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Elie BRUNO <contact@eliebruno.com>"
+    }
+  }
+}
