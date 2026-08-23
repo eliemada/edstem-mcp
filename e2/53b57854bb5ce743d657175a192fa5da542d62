@@ -1,0 +1,19 @@
+pyproject.toml
+  s_fb3c94b2cdaf05::t_c65fb415445467 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.23",
+  "base_commit_sha": "e253b57854bb5ce743d657175a192fa5da542d62",
+  "prompts": {},
+  "sessions": {
+    "s_fb3c94b2cdaf05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7bc8262-787f-4b27-a7ad-a3e286cec6ad",
+        "model": "claude-fable-5"
+      },
+      "human_author": "Elie BRUNO <contact@eliebruno.com>"
+    }
+  }
+}
